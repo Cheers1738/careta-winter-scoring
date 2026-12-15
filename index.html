@@ -12,6 +12,42 @@
 @media print{body{background:white;color:black}.wrap{width:100%}header,.scene,.line,.filters,.selectbar,footer,.arrow,input,.pick,.equiv,.close{display:none!important}.record,.thead{grid-template-columns:1.2fr 1fr 1fr 2fr;min-height:0;break-inside:avoid;padding:8px 3px}.thead span:first-child,.thead span:last-child{display:none}.hero{padding:5px 0}.remark,.record h3,.rating b,.tag{font-size:11px}.frame{border:none}.record,.thead,table{width:100%}.article{break-inside:avoid}body:has(dialog[open]) main{display:none}dialog[open]{position:static;max-width:100%;height:auto;max-height:none;overflow:visible}.inside{padding:0}}
 .delta.down{color:#a63a22}.coverage{font-size:11px;color:#516c6b;margin-top:3px}
 @media(max-width:760px){.rating{flex-wrap:wrap}.record h3{overflow-wrap:anywhere}}
+</style><style>.revnav{display:flex;align-items:center;gap:7px;margin-top:18px;font-size:13px;font-weight:600;line-height:1.2}
+.revnav a{border:1px solid #ccdcd7;border-radius:20px;padding:8px 14px;white-space:nowrap;display:inline-block;background:white}
+.revnav a[aria-current]{background:#d7eee5;color:#165741;border-color:#badfcd}
+.revnav a:hover{border-color:#38665b}
+.revnav .desc{color:#597271;font-size:12px;font-weight:400;margin-left:4px}
+.hundred .hero{padding-top:21px}
+.hundred .hero p{max-width:min(65%,735px)}
+.hundred .legend{display:flex;flex-wrap:wrap;gap:7px 17px;font-size:13px;color:#425d60}
+.hundred .legend>span{display:flex;align-items:center;gap:7px}
+.hundred .legend a{color:#135847;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hundred .samp{width:19px;height:7px;border-radius:2px;display:inline-block;background:#278468}
+.hundred .pattern{background:repeating-linear-gradient(120deg,#91a8a2 0 2px,#e6eeea 2px 5px)}
+.hundred .track{border-radius:3px;display:flex;background:#e4edea;max-width:118px;height:6px;margin-top:7px;overflow:hidden}
+.hundred .track i:first-child{background:#238064}
+.hundred .remark b{color:#103b36;font-weight:650}
+.hundred .rating b{letter-spacing:-.4px}
+.hundred .coverage{font-size:12px;color:#52686a}
+.hundred .scoreline{padding-top:5px}
+.hundred .reason{color:#314e51;margin:15px 0}
+.hundred .criteria{margin:18px 0 24px}
+.hundred .subheading,.hundred .metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hundred .metric{border-bottom:1px solid #e3ebe9;font-size:14px;padding:7px 3px}
+.hundred .metric em{font-size:13px;font-style:normal;color:#617172}
+.hundred .metric b,.hundred .subheading b,.hundred .metric em{white-space:nowrap}
+.hundred .subheading{font-weight:600;font-size:15px;background:#d9eee6;padding:8px 10px;border-radius:5px}
+.hundred .t1{background:#fbefd3}
+.hundred .t2{background:#e5eff8}
+.hundred #matrix .headblock td,.hundred #matrix .headblock th{background:#e9f4f0;font-weight:600;color:#1c5147}
+.hundred .missingrow{padding:10px 12px;border-left:3px solid #deba6e;background:#fcf4e3;font-size:14px}
+.hundred .article .metric{max-width:690px}
+.hundred .factnote{margin-top:7px;font-size:13px;color:#456768}
+.hundred .scoreline span{font-size:14px}
+@media(min-width:761px) and (max-width:1050px){.hundred .line{flex-wrap:wrap}.hundred .legend{width:100%}.hundred .record,.hundred .thead{grid-template-columns:20px 1.15fr 146px 110px 1.55fr 13px}.hundred .tag{font-size:12px;padding:5px 7px}}
+@media(max-width:760px){.revnav{font-size:12px;gap:6px;margin-top:14px}.revnav a{padding:8px 10px}.revnav .desc{display:none}.hundred .hero{padding-top:16px}.hundred .hero p{max-width:none}.hundred .legend{font-size:12px;gap:5px 11px}.hundred .legend a{display:none}.hundred .coverage{font-size:11px}.hundred .rating{flex-wrap:nowrap}.hundred .rating b{font-size:18px}.hundred .rating small{font-size:11px}.hundred .subheading{font-size:14px}.hundred .metric{font-size:13px}.hundred .metric em{font-size:12px}.hundred .scoreline .wide{margin:0}.hundred .line{flex-wrap:wrap}.hundred .pick select{width:100%}.hundred .pick{min-width:0}.hundred .pick label{min-width:0}.hundred .record h3 button{overflow-wrap:anywhere}.hundred th{overflow-wrap:anywhere}}
+@media(max-width:365px){.revnav a{font-size:11px;padding:7px}.hundred .record{grid-template-columns:17px minmax(0,1fr) 84px;padding:14px 10px}.hundred .rating small{display:none}.hundred .coverage{font-size:10px}}
+@media print{.revnav{display:none}.hundred .coverage{font-size:10px}.hundred .track{display:none}.hundred .hero p{max-width:none}}
 </style></head>
 <body><header><div class="wrap"><a class="brand" href="#readiness"><svg width="23" height="23" viewBox="0 0 24 24" fill="#9ae6bf" aria-hidden="true"><rect x="1" y="1" width="9" height="9" rx="2.6"/><rect x="14" y="1" width="9" height="9" rx="2.6"/><rect x="1" y="14" width="9" height="9" rx="2.6"/><rect x="14" y="14" width="9" height="9" rx="2.6"/></svg>Карета.рус</a>
 <nav><a href="#readiness">Площадки</a><a href="#compare">Сравнение</a><a href="#method">Методика</a></nav><span class="stamp">15 декабря 2026</span></div></header>
@@ -101,5 +137,97 @@ function route(){
  if(view==='compare')compare();else if(view==='method')method();else renderBoard();
  scrollTo(0,0);if(fact)openRow(fact);
 }
+(()=>{
+ const old=new URLSearchParams(location.search).get('scale')==='30';
+ const scaleLink=(n,label)=>'<a href="?scale='+n+'#readiness"'+((n===30)===old?' aria-current="true"':'')+'>'+label+'</a>';
+ qs('header').insertAdjacentHTML('afterend','<div class="wrap revnav">'+scaleLink(100,'План · 100 баллов')+scaleLink(30,'Весь реестр · 30 баллов')+'<span class="desc">'+(old?'Прежняя методика · 37 площадок':'Пробная методика · 10 площадок')+'</span></div>');
+ if(old)return;
+ document.body.classList.add('hundred');
+ const spec={"weights":[10,10,10,5,5,5,10,10,10,5,5,5,5,5],"names":["Зимние визиты","Семьи с детьми","Поток у выдачи","Средний чек","Конкуренция","Маршрут","Выручка на сани в день","Операционная маржа","Возврат вложений","Затраты на запуск","Снег","Зарядка и хранение","Договор и допуск","Персонал и логистика"],"levels":[[80,"Приоритет"],[65,"Запуск при подтверждении"],[50,"Ограниченный пилот"],[35,"Пересмотр условий"],[0,"Отказ в текущем виде"]],"rows":[{"id":"vorontsovo","pts":[4,6,8,5,null,4,10,10,10,5,5,5,5,4],"decision":"Продолжать","action":"Перед расширением проверить спрос в часы пик и сложности с завершением аренды.","reason":"Директор описал семейную аудиторию и школьников. Есть поездки в оба выходных периода. Конкурент на момент осмотров закрыт, работа этой зимой не подтверждена."},{"id":"ryazan","pts":[null,8,8,4,1,4,8,10,9,4,4,5,5,4],"decision":"Продолжать","action":"Проверить, как часто начинают поездки по QR-коду и пользуются ли освещённой аллеей вечером.","reason":"В отчёте с места преобладают родители с детьми, отмечены пиковые часы. По вечерам доступна освещённая часть. Два прямых конкурента на той же парковке."},{"id":"dom_vzlet","pts":[null,6,2,3,null,4,2,1,0,5,5,4,5,4],"decision":"Отложить перевод","action":"Проверить, даст ли открытие второй точки прирост по городу.","reason":"Альпака-парк и горка привлекают семьи, но аллея обособлена. Были жалобы на подход, запуск и батареи. Оценка парка за месяц не заменяет зимний ряд с длительностью визита."},{"id":"tsaritsyno","pts":[8,null,6,null,null,3,10,10,9,5,3,3,2,null],"decision":"Готовить пилот","action":"Согласовать границы, укатку и подключение. Посчитать семьи у поляны и сравнить поток с Воронцовом.","reason":"Поляну видно от главного входа. На осмотре показали тёплое помещение, парк предложил укатку. Доли семей и продаж у самой поляны пока нет."},{"id":"october50","pts":[6,4,6,null,null,4,10,10,9,5,null,3,3,null],"decision":"Готовить пилот","action":"Проверить дорожки, уборку, безопасность пешеходов и мощность зарядки. Посчитать семьи у ёлки.","reason":"Центральная площадь Семьи, ёлка и несколько дорожек. Короткие визиты по парку не доказывают спрос у выдачи. Договор согласован. Порядок зимней уборки неизвестен."},{"id":"sokolniki","pts":[10,null,0,null,null,1,8,5,3,0,2,1,2,1],"decision":"Ждать готовности","action":"Установить и принять ограждение, проверить выездную замену батарей и график смен.","reason":"На 6-м Лучевом отмечен слабый поток. Семейные активности на 1-м Луче к нему не относятся. Для прямого участка требуется ограждение. Своего помещения для зарядки парк не предоставляет."},{"id":"dom_center","pts":[null,4,4,null,null,3,2,0,0,5,null,2,2,2],"decision":"Отложить перевод","action":"Проверить электропитание и возможность организовать отдельную смену. Оценить обе точки вместе.","reason":"По программе на площади будут события, часть рассчитана на семьи. Поток в обычные дни неизвестен. Готовность домика не подтверждена."},{"id":"muzeon","pts":[4,4,4,null,null,2,2,0,0,5,3,3,1,null],"decision":"Пересмотреть","action":"Согласовать условия для новой зоны и проверить, виден ли старт посетителям галереи.","reason":"У галереи есть ёлка, детских развлечений при осмотре не увидели. Предложена ограниченная площадь. Парк готов укатывать снег, вагончик осмотрен. Прежняя ставка относится к другому месту."},{"id":"samara_cs","pts":[null,2,null,null,null,null,6,null,null,null,0,0,4,1],"decision":"Ждать готовности","action":"Подтвердить снег, тёплое помещение и доставку. Проверить поток отдельно у ЦСКА и у памятника Засекину.","reason":"Договор подписан. Возможный каток у ЦСКА остаётся косвенным сигналом. Конкурент и тип техники не подтверждены. Идёт поиск помещения."},{"id":"polyana","pts":[null,null,4,null,3,null,8,9,5,3,null,null,2,1],"decision":"Ждать готовности","action":"Согласовать участок, хранение и подвоз. Проверить поток семей у начала трасс.","reason":"О потоке у ресторанов сообщил сотрудник. При ноябрьском осмотре на плато прокат не увидели. Зимняя конкуренция и готовность зарядки неизвестны. Сезон курорта не определяет старт проката."}]};
+ const rows=spec.rows.map((r,i)=>({...by(r.id),...r,sales:i<3}));
+ const get=id=>rows.find(r=>r.id===id);
+ const parts=[['Спрос',0,6],['Экономика',6,10],['Готовность к работе',10,14]];
+ const sum=a=>a.reduce((s,j)=>s+(j??0),0);
+ const calc=(r,a=0,b=14)=>{
+  const raw=r.pts.slice(a,b),w=spec.weights.slice(a,b),max=sum(w),miss=sum(w.filter((_,k)=>raw[k]===null));
+  const low=sum(raw),high=low+miss;return {low,high,max,coverage:max-miss,span:miss?low+'–'+high:String(low)};
+ };
+ const basis=r=>r.sales?'Есть продажи на площадке':'Спрос по аналогам';
+ const item=(r,i)=>r.pts[i]===null?'<em>Нет данных</em>':'<b>'+r.pts[i]+' / '+spec.weights[i]+'</b>';
+ const formatted=(r,a=0,b=14)=>{const s=calc(r,a,b);return s.span+' / '+s.max};
+ const grade=n=>spec.levels.find(t=>n>=t[0])[1];
+ const band=r=>{const s=calc(r);return grade(s.low)===grade(s.high)?grade(s.low):'Зависит от недостающих данных'};
+ const rail=r=>{const s=calc(r);return '<div class="rating"><b>'+s.span+'</b> <small>/ 100</small></div><div class="track" aria-hidden="true"><i style="width:'+s.low+'%"></i><i class="pattern" style="width:'+(s.high-s.low)+'%"></i></div><div class="coverage">Оценено '+s.coverage+'%</div>'};
+ const oldBoard=renderBoard,oldFill=fill;
+ renderBoard=function(){
+  state.scope='main';oldBoard();
+  qs('.hero h1').textContent='Зимние площадки';
+  qs('.hero p').textContent='У трёх площадок есть свои продажи. Для семи новых спрос оценён по аналогам. Чем шире диапазон баллов, тем больше данных ещё предстоит собрать.';
+  qs('.tabs').outerHTML='<div class="legend"><span><i class="samp"></i>Набрано</span><span><i class="samp pattern"></i>Нет данных</span><a href="#method">Как считать баллы</a></div>';
+  qs('.thead span:nth-child(4)').textContent='Из 100 баллов';
+  qs('.thead span:nth-child(5)').textContent='Рекомендация на 15 декабря';
+  qs('[value="score"]').textContent='По нижней границе';
+  qs('#sort').insertAdjacentHTML('beforeend','<option value="coverage">По полноте данных</option>');
+  qs('#sort').value=state.sort;
+  qs('.note').textContent='Нажмите на название, чтобы увидеть все 14 критериев. Для сравнения отметьте две или три площадки. Даже высокий балл требует проверки допуска, снега и зарядки.';
+ };
+ fill=function(){
+  state.scope='main';oldFill();
+  const elements=all('.record');
+  for(const el of elements){
+   const r=get(el.dataset.id);
+   el.querySelector('.scorebox').innerHTML=rail(r);
+   el.querySelector('.remark').innerHTML='<b>'+r.decision+'.</b> '+r.action;
+  }
+  if(state.sort==='score'||state.sort==='coverage'){
+   const val=el=>calc(get(el.dataset.id));
+   elements.sort((a,b)=>(state.sort==='score'?val(b).low-val(a).low:val(b).coverage-val(a).coverage)||val(b).coverage-val(a).coverage||val(b).low-val(a).low);
+   qs('#list').append(...elements);
+  }
+  if(qs('#clear')){qs('#clear').textContent='Сбросить фильтры';qs('#clear').onclick=()=>{state.filter='all';state.q='';renderBoard()}}
+ };
+ const metrics=(r,a,b)=>spec.names.slice(a,b).map((n,i)=>'<div class="metric"><span>'+n+'</span>'+(r?item(r,i+a):'<b>'+spec.weights[i+a]+'</b>')+'</div>').join('');
+ openRow=function(original,button){
+  const r=get(original.id);
+  if(!r){location.replace('?scale=30#facts/'+encodeURIComponent(original.id));return}
+  returning=button;
+  const s=calc(r);
+  const missingNames=spec.names.filter((_,i)=>r.pts[i]===null).map(n=>n.toLowerCase());
+  qs('#dcontent').innerHTML='<div class="rowtop"><span class="muted">'+r.city+'</span>'+tag(r)+'</div><h2 id="dtitle">'+r.name+'</h2><div class="decision"><b>'+r.decision+'.</b> '+r.action+'</div><div class="scoreline"><b>'+formatted(r)+'</b><span>Оценено '+s.coverage+'% веса</span></div><div class="factnote">'+basis(r)+' · '+band(r)+'</div><p class="reason">'+r.reason+'</p>'+
+   (missingNames.length?'<p class="missingrow"><b>Осталось оценить '+(100-s.coverage)+' из 100 баллов.</b> Не хватает данных по критериям «'+missingNames.join('», «')+'».</p>':'')+
+   parts.map(([label,a,b],i)=>'<section class="criteria"><div class="subheading t'+i+'"><span>'+label+'</span><b>'+formatted(r,a,b)+'</b></div>'+metrics(r,a,b)+'</section>').join('')+
+   '<p class="muted">'+r.source+'. Баллы по экономике рассчитаны на сезон. '+(r.sales?'Использованы продажи по 14 декабря и прогноз.':'Собственные продажи ещё не подтверждены.')+'</p><button class="outline" id="tocmp">Сравнить с другой площадкой</button>';
+  qs('#tocmp').onclick=()=>{chosen=[r.id,...chosen.filter(e=>e!==r.id&&get(e))].slice(0,3);detail.close();location.hash='compare';if(qs('.pick'))compare()};
+  if(!detail.open)detail.showModal();detail.scrollTop=0;qs('#x').focus();
+ };
+ compare=function(){
+  const arr=chosen.length?chosen.filter(get):['vorontsovo','ryazan','dom_vzlet'];while(arr.length<3)arr.push('');
+  const choices=[...rows].sort((a,b)=>(a.city+a.name).localeCompare(b.city+b.name,'ru'));
+  main.innerHTML=hero('Сравнение площадок','Проверьте основания прогноза и полноту данных. Диапазон по каждому блоку учитывает пропущенные критерии.')+
+   '<div class="pick">'+arr.map((id,i)=>'<label>Площадка '+(i+1)+'<select><option value="">Не выбрана</option>'+choices.map(t=>'<option value="'+t.id+'" '+(t.id===id?'selected':arr.includes(t.id)?'disabled':'')+'>'+t.city+' · '+t.name+'</option>').join('')+'</select></label>').join('')+'</div><div class="equiv"><button class="outline" id="back">Выбрать в списке</button><button class="outline print" onclick="print()">Печать</button></div><div id="matrix" class="frame scroll"></div>';
+  qs('#back').onclick=()=>{chosen=[];location.hash='readiness'};
+  const table=()=>{
+   const cols=arr.filter(Boolean).map(get);
+   all('.pick select').forEach(el=>{for(let opt of el.options)opt.disabled=!!opt.value&&opt.value!==el.value&&arr.includes(opt.value)});
+   const line=(label,fn,strong=false)=>'<tr class="'+(strong?'headblock':'')+'"><th scope="row">'+label+'</th>'+cols.map(t=>'<td>'+fn(t)+'</td>').join('')+'</tr>';
+   qs('#matrix').innerHTML=cols.length?'<table>'+line('Площадка',r=>'<button data-cid="'+r.id+'"><b>'+r.name+' ↗</b></button><div class="muted">'+r.city+'</div>')+line('Статус',tag)+line('Основание',basis)+line('Оценка',rail,true)+line('Решение',r=>r.decision)+
+    parts.map(([label,a,b])=>line(label,r=>formatted(r,a,b),true)+spec.names.slice(a,b).map((n,i)=>line(n,r=>item(r,a+i))).join('')).join('')+line('Что проверить',r=>r.action)+line('Наблюдения',r=>r.reason)+'</table>':'<div class="blank">Выберите площадки выше.</div>';
+   all('[data-cid]').forEach(b=>b.onclick=()=>openRow(get(b.dataset.cid),b));
+  };
+  all('.pick select').forEach((el,i)=>el.onchange=()=>{arr[i]=el.value;chosen=arr.filter(Boolean);table()});table();
+ };
+ method=function(){
+  main.innerHTML=hero('Как устроена оценка','В пробной шкале 100 баллов. Спрос даёт до 45, экономика до 35, готовность к работе до 20. Оценка помогает выбрать площадки для проверки.')+
+   '<section class="frame article"><h2>Почему у Воронцова 81–86</h2><p>За спрос набрано 27 баллов, за экономику 35, за готовность 19. В сумме 81. Конкуренция этой зимой пока не проверена. За неё можно получить ещё до 5 баллов.</p><p><b>Оценено 95% веса</b> означает, что есть основания выставить баллы по критериям с суммарным весом 95 из 100. Это не вероятность успеха. Ноль ставим за установленное ограничение, прочерк или «нет данных» оставляем для неизвестного значения.</p><p>Диапазон отражает пропуски в данных. Изменение спроса может вывести результат за эти границы.</p><p><a class="outline" href="#facts/vorontsovo">Открыть Воронцово ↗</a></p></section>'+
+   parts.map(([label,a,b],i)=>'<section class="frame article"><h2>'+label+' · до '+sum(spec.weights.slice(a,b))+'</h2><p>'+[
+    'Долгие посещения парка и поток семей у выдачи оцениваются отдельно. Количество людей во всём парке не гарантирует спрос у конкретного старта. Средний чек берём только из собственных оплаченных поездок.',
+    'Дневную выручку делим на число размещённых саней с учётом перемещений. Оцениваем маржу после прямых и распределённых затрат, долю стоимости техники, покрытую за сезон, и расходы на запуск. У семи новых площадок спрос рассчитан по аналогам. Показатели взаимосвязаны.',
+    'Используем сообщения с мест, результаты осмотров и фактическую работу точки. Согласованный договор сам по себе не подтверждает наличие снега, питания и смены сотрудников.'
+   ][i]+'</p><div style="margin-top:12px">'+metrics(null,a,b)+'</div></section>').join('')+
+   '<section class="frame article"><h2>Как читать результат</h2>'+spec.levels.map(([n,s],i)=>'<div class="metric"><span>'+s+'</span><b>'+n+'–'+(i?spec.levels[i-1][0]-1:100)+'</b></div>').join('')+
+   '<p>Если границы попадают в разные группы, решение зависит от недостающих данных. Для открытия нужны допуск, подготовленный маршрут, снег, зарядка и персонал. При отрицательном вкладе пересматриваем условия. При переносе техники оцениваем суммарный результат обеих точек.</p><p>Пороги рабочие. Их предстоит проверить по итогам сезона. В прежнем реестре все 37 площадок остаются на отдельной 30-балльной шкале.</p></section>';
+ };
+})();
+
 window.addEventListener('hashchange',route);route();
 </script></body></html>
