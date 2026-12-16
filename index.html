@@ -130,18 +130,248 @@ dialog{padding:0;border:0;border-radius:20px;color:var(--ink);width:min(92vw,440
 @media(max-width:450px){.date span{display:none}.intro h1{font-size:30px}.layout .rowmain{grid-template-columns:20px minmax(0,1fr) 80px;column-gap:5px}.wrap{width:calc(100% - 26px)}.line{grid-template-columns:29px minmax(0,1fr) 15px;padding-right:4px}.track{height:7px}.select input{width:16px;height:16px}.comparefoot{gap:7px}.comparefoot .action{padding:11px}.spot .curve{max-width:133px}.status{font-size:11px}.search{padding:0 9px;gap:6px}.title{font-size:14px}.big{font-size:58px}.big small{font-size:15px}.intro p{font-size:13px}.hint{font-size:12px}.empty{padding:40px 12px}}
 @media(max-width:370px){nav{gap:18px}.head .sort{font-size:10px}.wrap{width:calc(100% - 20px)}.switch button{font-size:13px}.layout .rowmain{grid-template-columns:17px minmax(0,1fr) 67px}.comparefoot .clear{font-size:0}.comparefoot .clear:before{content:'×';font-size:21px}.date{font-size:11px}.big{font-size:50px}.intro h1{font-size:28px}.comparefoot .action{font-size:12px}.title{font-size:13px}.spot .curve{max-width:108px}}
 @media print{header nav,.toolbar,.comparefoot,.chev,.select,aside,.cardactions,footer,.close,.hint,.column select,.intro a{display:none!important}.layout{display:block}.line{display:block}.wrap{width:100%}.rowmain{width:100%;min-height:44px}.spot,.bar,.compareSummary,.track,.big{print-color-adjust:exact;-webkit-print-color-adjust:exact}.line,.column{break-inside:avoid}.intro{margin:14px 0}.cols{grid-template-columns:repeat(3,1fr)}.column .spot h2{font-size:18px}.column .big{font-size:40px}.column .curve{display:none}}
+
+/* Сравнение и расчёт */
+aside{scroll-margin-top:14px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin;padding:0 5px 5px 1px}
+aside .spot,dialog .spot{padding:18px 20px}
+aside .big,dialog .big{font-size:58px;margin-top:11px}
+aside .info,.column .info,dialog .info{padding:16px 3px;font-size:14px}
+.summary{padding:17px 3px 15px;border-bottom:1px solid var(--line);font-size:14px}
+.summary p{margin:11px 0 12px;color:#434341;line-height:1.43}
+#detail .summary{margin:0 18px}
+.launch h3{display:inline-block;font-size:15px;margin-right:12px}
+.launch .status{display:inline-flex}
+.launch p{font-size:13px}
+.factors{margin-top:11px}
+.legend,.factor,.open-calc,.trace-row,.calc-top,.calc-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.legend{color:var(--muted);font-size:12px;margin:0 0 9px}
+.legend small{font-size:11px;display:flex;align-items:center;gap:5px}
+.legend small:before{content:'';height:11px;width:2px;background:#888}
+.factor{font-size:13px;margin:7px 0;letter-spacing:-.02em}
+.factor span{width:85px}
+.factor b{font-size:14px;min-width:66px;text-align:right;font-weight:650}
+.factor i{flex:1;background:#eaeae7;border-radius:4px;height:7px;position:relative}
+.factor i:after{content:'';position:absolute;left:58.823529%;top:-3px;bottom:-3px;background:#777;width:1.5px}
+.factor em{display:block;height:100%;border-radius:4px;background:#393939}
+.math{background:var(--focus);border-radius:10px;font-size:clamp(15px,1.22vw,17px);font-weight:550;letter-spacing:-.022em;line-height:1.4;padding:9px 5px;margin:12px auto 0;text-align:center}
+.math b{font-size:1.17em;letter-spacing:-.03em}.math span{margin:0 3px}
+.open-calc{justify-content:center;min-height:43px;background:var(--yellow);border-radius:10px;padding:10px;font-size:14px;font-weight:620;line-height:1.2}
+.open-calc:hover{background:#f3e600}.open-calc svg{transition:transform .18s}.open-calc:hover svg{transform:translateX(3px)}
+aside .cardactions a,#detail .cardactions a{background:#f3f3f1;font-size:14px;padding:12px 9px}
+aside .cardactions a:hover,#detail .cardactions a:hover{background:#e8e8e5}
+.worked{border:1px solid var(--line);padding:21px;border-radius:16px}
+.worked select{width:100%;margin:4px 0 12px;font-size:15px}
+.worked .math{font-size:20px}.worked p{margin:15px 0}
+#explain{width:min(720px,94vw);max-width:94vw;max-height:92dvh;background:#fff;overscroll-behavior:contain}
+#explain::backdrop{background:#1119}
+#popup:has(+ #explain[open])::backdrop{background:transparent}
+.calc-top{position:sticky;z-index:5;top:0;padding:13px 28px;background:#141414;color:white;font-size:14px;font-weight:580}
+.calc-top span{display:flex;align-items:center;gap:10px}.calc-top span:before{content:'';width:25px;height:9px;background:var(--yellow);border-radius:9px}
+.calc-x{width:32px;height:32px;border-radius:50%;background:#3a3a39;display:grid;place-items:center;color:#fff;font-size:23px;line-height:1}
+.calc-content{padding:22px 30px 28px}
+.calc-heading{gap:16px;margin-bottom:18px}
+.calc-heading h2{margin-top:3px;font-size:28px;overflow-wrap:anywhere}
+.calc-heading>b{font-size:36px;font-weight:700;letter-spacing:-.055em;white-space:nowrap;line-height:1.1}
+.calc-heading small{font-size:14px;letter-spacing:-.01em;color:var(--muted);font-weight:550}
+.smallcap{color:#626258;font-size:12.5px}
+.calc-hero{padding:16px 19px;background:var(--fog);border-radius:14px}
+.calc-hero .factors{margin:0}.calc-hero .factor{gap:16px}
+.calc-hero .math{background:var(--yellow);font-size:20px}
+.calc-content p{margin:11px 0 0;line-height:1.5;color:#393939;font-size:15px}
+.calc-content .calc-hero p{font-size:13px}
+.calc-content .cause{font-size:16px;font-weight:550;color:#191918;margin-top:16px}
+.calc-content section{margin-top:23px;border-top:1px solid var(--line);padding:20px 0 0}
+.calc-content h3{font-size:21px}
+.calc-content h4{font-size:15px;font-weight:670;margin:16px 0 5px;line-height:1.28}
+.calc-content h4:first-child{margin-top:0}
+.calc-facts{background:var(--fog);padding:15px 17px;border-radius:12px;margin:14px 0}
+.calc-facts p{margin:7px 0;font-size:14px}
+.trace-row{font-size:14px;color:#4d4d4a;padding:7px 0;gap:4px 8px;align-items:baseline;flex-wrap:wrap}
+.trace-row+.trace-row{border-top:1px solid #e1e1dc}.trace-row b{color:#151514;font-weight:600;margin-left:auto;text-align:right}
+.calc-content .source,.calc-content .muted{color:#64645f;font-size:13px}
+.points .trace-row:last-child,.points .trace-row:last-child b{font-weight:700;color:#111;font-size:16px}
+.calc-back{margin-top:18px;width:100%;text-align:center}
+.days{border:1px solid #dededd;border-radius:12px;padding:0 15px;margin:14px auto;font-size:14px}
+.days[open]{padding-bottom:14px}
+.days summary{cursor:pointer;min-height:46px;padding:13px 0;font-weight:600}
+.days table{border-collapse:collapse;font-size:13.5px;width:100%;margin:7px 0}
+.days th,.days td{text-align:right;border-bottom:1px solid var(--line);padding:7px 3px;font-weight:470}
+.days th:first-child{text-align:left}.days thead th{background:var(--fog);font-size:12px;font-weight:570}
+.days tfoot th,.days tfoot td{font-weight:650;border:0;background:var(--focus)}
+@media(max-width:1120px){.column .legend{font-size:11px;flex-wrap:wrap;gap:3px}.column .factor{gap:5px}.column .factor span{width:78px;font-size:12px}.column .math{font-size:14px}.column .factor b{font-size:13px;min-width:58px}.column .open-calc{font-size:13px}.column .summary{font-size:13px}.column .spot h2{min-height:2.4em}}
+@media(max-width:970px){aside{max-height:none}.column .math{font-size:13px}.column .summary h3{font-size:16px}.column .open-calc{font-size:12px}.column .legend small{display:none}}
+@media(max-width:760px){.column .legend small{display:flex}.column .math{font-size:16px}.column .spot h2{min-height:0}.column .open-calc{font-size:14px}.column .summary{font-size:14px}.calc-content{padding:18px}.calc-heading{align-items:flex-start;gap:8px}.calc-heading h2{font-size:23px}.calc-heading>b{font-size:30px}.calc-heading small{display:block;text-align:right;font-size:12px}.calc-top{padding:10px 18px}.calc-content h3{font-size:19px}.calc-content p,.calc-content .cause{font-size:14px}.calc-hero,.calc-facts{padding:13px}.calc-hero .math,.worked .math{font-size:16px}.trace-row{font-size:13px}.days{padding:0 10px}.days th,.days td{font-size:12px;padding:7px 2px}.days thead th{font-size:11px}.worked{padding:16px}.calc-hero .factor{gap:7px}.calc-content .legend{font-size:11.5px}}
+@media(max-width:380px){.calc-content{padding:14px}.smallcap{font-size:11px}.calc-hero .math,.math,.column .math,.worked .math{font-size:14px}.calc-hero,.calc-facts{padding:11px}.legend,.calc-content .legend{font-size:10.5px}.legend small{font-size:10px}.factor span{width:77px;font-size:12px}.factor b{font-size:13px;min-width:59px}.days{padding:0 7px}.days th,.days td{font-size:11.5px}.calc-heading h2{font-size:21px}.trace-row{font-size:12px}.trace-row b{font-size:12px}.column .spot .place{font-size:11px}.summary .open-calc{font-size:13px}.calc-content h4{font-size:14px}#detail .summary{margin:0 14px}.spot .between{gap:6px}.spot .place{font-size:12px}.calc-content .points .trace-row:last-child{font-size:14px}}
+@media print{.open-calc,.calc-top button,.calc-back{display:none}#explain[open]{display:block;position:static;overflow:visible;max-height:none;width:100%}body:has(#explain[open])>:not(#explain){display:none}body:has(#explain[open]){overflow:auto}.calc-content section{break-inside:avoid}}
+
+
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="#rating" aria-label="Карета Мобилити — рейтинг"><svg class="logo" aria-hidden="true" width="285.82" height="47.64" id="Layer_2" data-name="Layer 2" viewBox="0 0 285.82 47.64"> <g id="Layer_1-2" data-name="Layer 1"> <g> <g> <path d="M43.49,21.61c0-5.08-1.74-9.76-4.67-13.46-.85-1.07-2.45-1.17-3.41-.2l-12.05,12.05c-.89.89-.89,2.34,0,3.23l12.05,12.05c.97.97,2.56.87,3.41-.2,2.92-3.7,4.67-8.38,4.67-13.46Z"/> <path d="M21.74,21.61V2.29c0-1.37-1.21-2.43-2.57-2.27C8.38,1.29,0,10.47,0,21.61s8.38,20.32,19.17,21.59c1.36.16,2.57-.9,2.57-2.27v-19.32Z"/> </g> <g> <path d="M134.07,11.65c-.63-.63-1.4-1.23-2.31-1.8-1.22-.76-2.64-1.36-4.25-1.81-1.61-.44-3.37-.66-5.28-.66-3.12,0-5.89.62-8.31,1.86-2.43,1.24-4.31,2.96-5.66,5.15-1.35,2.2-2.02,4.71-2.02,7.54s.65,5.35,1.94,7.54c1.29,2.2,3.12,3.91,5.47,5.15,2.35,1.24,5.11,1.86,8.26,1.86,1.77,0,3.45-.24,5.05-.72,1.59-.48,3-1.1,4.22-1.86,1.16-.72,2.1-1.51,2.84-2.35v4.4h6.59V7.97h-6.53v3.68ZM132.96,26.42c-.89,1.33-2.14,2.37-3.77,3.13-1.63.76-3.5,1.14-5.63,1.14s-3.99-.38-5.6-1.14c-1.61-.76-2.86-1.81-3.74-3.13-.89-1.33-1.33-2.82-1.33-4.49s.44-3.15,1.33-4.46c.88-1.31,2.13-2.35,3.74-3.11,1.61-.76,3.48-1.14,5.6-1.14s4,.38,5.63,1.14c1.63.76,2.89,1.8,3.77,3.11.88,1.31,1.33,2.8,1.33,4.46s-.44,3.16-1.33,4.49Z"/> <path d="M173.97,9.32c-2.36-1.22-5.12-1.83-8.31-1.83-2.12,0-4.12.32-5.97.96-1.86.64-3.41,1.44-4.65,2.42-.47.37-.87.75-1.21,1.12l-.07-4.07h-6.43v39.73h6.59v-15.53c.23.23.47.45.74.68,1.24,1.04,2.82,1.91,4.75,2.6,1.93.69,4.04,1.04,6.35,1.04,3.12,0,5.86-.62,8.23-1.86,2.37-1.24,4.21-2.95,5.52-5.12,1.31-2.18,1.97-4.68,1.97-7.52s-.66-5.38-1.99-7.54c-1.33-2.16-3.17-3.85-5.52-5.07ZM173.81,26.4c-.9,1.31-2.16,2.35-3.77,3.11-1.61.76-3.48,1.14-5.6,1.14s-3.99-.38-5.6-1.14c-1.61-.76-2.88-1.8-3.8-3.11-.92-1.31-1.38-2.8-1.38-4.46s.46-3.15,1.38-4.46c.92-1.31,2.19-2.34,3.8-3.08,1.61-.74,3.5-1.12,5.66-1.12s3.94.37,5.55,1.12c1.61.74,2.87,1.77,3.77,3.08.9,1.31,1.35,2.8,1.35,4.46s-.45,3.15-1.35,4.46Z"/> <path d="M214.47,11.18c-1.51-1.22-3.25-2.17-5.23-2.84-1.98-.67-4.11-1.01-6.37-1.01-2.41,0-4.68.35-6.82,1.04-2.14.69-4.03,1.68-5.66,2.97-1.63,1.29-2.9,2.85-3.82,4.67-.92,1.82-1.38,3.89-1.38,6.19,0,2.73.77,5.17,2.31,7.33,1.54,2.16,3.7,3.86,6.48,5.1,2.78,1.24,5.96,1.86,9.53,1.86,1.84,0,3.66-.19,5.44-.56,1.79-.37,3.45-.88,4.99-1.51,1.54-.64,2.86-1.33,3.96-2.07l-2.92-4.57c-1.06.67-2.43,1.32-4.09,1.94-1.66.62-3.75.93-6.27.93s-4.91-.37-6.88-1.12c-1.97-.74-3.5-1.79-4.59-3.13-.61-.74-1.04-1.55-1.31-2.43l27.23.17.05-3c.03-2.05-.35-3.92-1.17-5.6-.82-1.68-1.97-3.13-3.48-4.36ZM197.08,13.89c1.73-.58,3.66-.88,5.79-.88,1.63,0,3.16.24,4.59.72,1.43.48,2.63,1.14,3.58,1.99.96.85,1.52,1.84,1.7,2.97v.48h-20.93c.25-.94.63-1.76,1.18-2.47.99-1.29,2.35-2.23,4.09-2.81Z"/> <polygon points="220.9 7.97 220.9 13.79 231.95 13.79 231.95 35.96 238.48 35.96 238.48 13.79 250.25 13.79 250.25 7.97 220.9 7.97"/> <path d="M279.28,7.97v3.68c-.63-.63-1.4-1.23-2.31-1.8-1.22-.76-2.64-1.36-4.25-1.81-1.61-.44-3.37-.66-5.28-.66-3.12,0-5.89.62-8.31,1.86-2.43,1.24-4.31,2.96-5.66,5.15-1.35,2.2-2.02,4.71-2.02,7.54s.65,5.35,1.94,7.54c1.29,2.2,3.12,3.91,5.47,5.15,2.35,1.24,5.11,1.86,8.26,1.86,1.77,0,3.45-.24,5.05-.72,1.59-.48,3-1.1,4.22-1.86,1.16-.72,2.1-1.51,2.84-2.35v4.4h6.59V7.97h-6.53ZM278.17,26.42c-.89,1.33-2.14,2.37-3.77,3.13-1.63.76-3.5,1.14-5.63,1.14s-3.99-.38-5.6-1.14c-1.61-.76-2.86-1.81-3.74-3.13-.89-1.33-1.33-2.82-1.33-4.49s.44-3.15,1.33-4.46c.88-1.31,2.13-2.35,3.74-3.11,1.61-.76,3.48-1.14,5.6-1.14s4,.38,5.63,1.14c1.63.76,2.89,1.8,3.77,3.11.88,1.31,1.33,2.8,1.33,4.46s-.44,3.16-1.33,4.49Z"/> <polygon points="106.61 7.97 97.2 7.97 81.26 19.79 81.26 7.97 75.05 7.97 75.05 35.96 81.26 35.96 81.26 28.14 81.26 24.11 97.2 35.93 106.61 35.93 87.58 21.95 106.61 7.97"/> </g> </g> </g> </svg></a><nav aria-label="Разделы"><a href="#rating">Рейтинг</a><a href="#compare">Сравнение</a><a href="#method">Методика</a></nav><div class="date"><span>Оценка на </span><strong>15 декабря 2026</strong></div></div></header>
 <main class="wrap"></main>
 <dialog id="popup" aria-labelledby="spot-title"><button class="close" aria-label="Закрыть">×</button><div id="detail"></div></dialog>
+<dialog id="explain" aria-labelledby="calc-name"><div class="calc-top"><span>Расчёт балла</span><button aria-label="Закрыть расчёт" class="calc-x" autofocus>×</button></div><div id="calc-body"></div></dialog>
 <footer><div class="wrap between"><span>Карета Мобилити &nbsp; / &nbsp; Зима 2026–27</span><a class="link" href="#method">Как рассчитаны баллы</a></div></footer>
 <noscript>Для просмотра интерактивного рейтинга включите JavaScript в браузере.</noscript>
 <script>
 'use strict';
-const places=[{"id":"sokolniki","name":"Сокольники","city":"Москва","stage":"start","score":100,"rank":1,"base":"Поток парка","reason":"Высокая зимняя посещаемость и доля длинных прогулок выводят парк на первое место при одинаковой видимости проката.","next":"Открытие проката в Сокольниках подтверждено на субботу, 19 декабря. На площадке будет пять электросаней."},{"id":"tsaritsyno","name":"Царицыно","city":"Москва","stage":"start","score":94,"rank":2,"base":"Поток парка","reason":"Парк привлекает много посетителей зимой. Оценка учитывает, как часто здесь гуляют дольше часа и какова доля посетителей младше 18 лет.","next":"Открытие проката в Царицыне подтверждено на субботу, 19 декабря. На площадке будет пять электросаней."},{"id":"october50","name":"50-летия Октября","city":"Москва","stage":"start","score":89,"rank":3,"base":"Поток парка","reason":"Большой поток даёт высокий потенциал. Значительная доля коротких визитов снижает ожидаемое число поездок на тысячу посещений.","next":"Открытие проката в парке 50-летия Октября подтверждено на субботу, 19 декабря. На площадке будет пять электросаней."},{"id":"vorontsovo","name":"Воронцово","city":"Москва","stage":"live","score":64,"rank":4,"base":"Свои продажи","reason":"Здесь уже идут прокаты. Спрос в будни и выходные служит ориентиром для пяти московских парков. У более крупных парков выше потенциальный поток.","next":"Площадка работает. В часы пик следим за наличием свободных саней и завершением аренд у парковки."},{"id":"muzeon","name":"Музеон","city":"Москва","stage":"start","score":54,"rank":5,"base":"Поток парка","reason":"Для оценки используем посещаемость и состав аудитории «Музеона». Общий поток Парка Горького в расчёт не входит.","next":"В «Музеоне» (Парк Горького) прокат откроется в субботу, 19 декабря. Дата подтверждена. На площадке будет пять электросаней."},{"id":"polyana","name":"Газпром Поляна","city":"Эстосадок","stage":"check","score":53,"rank":6,"base":"По аналогам","reason":"За основу взяли будни Воронцова и выходные Лесопарка Рязани. Более высокий чек курорта может сопровождаться меньшим спросом.","next":"У станции «Псехако 1440» нужно подтвердить участок, хранение и зарядку. Открытие курорта само по себе не означает старт проката."},{"id":"ryazan","name":"Лесопарк","city":"Рязань","stage":"live","score":47,"rank":7,"base":"Свои продажи","reason":"Используем наблюдаемый спрос Лесопарка отдельно для будней и выходных. Средний чек приведён к сопоставимому набору коротких поездок.","next":"Площадка работает. В дни мероприятий важно отслеживать очереди и доступность проката."},{"id":"samara_cs","name":"Набережная","city":"Самара","stage":"check","score":34,"rank":8,"base":"По аналогам","reason":"Для будней ориентиром служит «Взлёт», для выходных — Лесопарк Рязани. ЦСКА и памятник Засекину входят в одну оценку набережной.","next":"Договор подписан. Для открытия нужны снег, тёплое помещение и возможность зарядки."},{"id":"dom_vzlet","name":"Взлёт","city":"Домодедово","stage":"live","score":26,"rank":9,"base":"Свои продажи","reason":"Считаем, что после разделения флота пять саней смогут обслужить весь прежний спрос. Во время наблюдения одновременно брали меньше пяти саней.","next":"Прокат работает. С 19 декабря в Домодедове на «Взлёте» останутся пять электросаней, ещё пять будут на Центральной площади."},{"id":"dom_center","name":"Центральная площадь","city":"Домодедово","stage":"start","score":13,"rank":10,"base":"По аналогам","reason":"Ожидаем дополнительный спрос на уровне половины прокатов «Взлёта». Это гипотеза до открытия второй точки в Домодедове.","next":"Открытие проката на Центральной площади подтверждено на субботу, 19 декабря. С этого дня здесь и на «Взлёте» будет по пять электросаней."},{"id":"fili","name":"парк «Фили»","city":"Москва","stage":"parked","next":"Обе предложенные точки сочли слабыми. Вернуться к обсуждению при смене места."},{"id":"terletsky","name":"Терлецкий парк","city":"Москва","stage":"check","next":"Предлагалась выдача у тюбинга. Проверить участок катания и возможность подключения. Новый срок не установлен."},{"id":"samara_ne","name":"Некрасовский спуск","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"shartash","name":"Шарташ","city":"Екатеринбург","stage":"parked","next":"От запуска на предложенном участке пока отказались. Вернуться к обсуждению при появлении другого места."},{"id":"kazan_gorkinsko","name":"Горкинско-Ометьевский лес","city":"Казань","stage":"pool","next":"Есть пространство для маршрута, но нет явной точки притяжения. До торгов проверить поток у выдачи отдельно от соседней дороги."},{"id":"kazan_uritsky","name":"парк им. Урицкого","city":"Казань","stage":"pool","next":"Нужно заключение после осмотра и решение об участии в торгах. Дата запуска условна."},{"id":"kazan_gorky","name":"ЦПКиО им. Горького","city":"Казань","stage":"check","next":"Приоритет среди трёх парков Казани. Есть горки и кафе. Нужны решение по торгам и согласование места старта."},{"id":"zavidovo","name":"Завидово","city":"Тверская область","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"bitsevsky","name":"Битцевский лес","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"vdnh","name":"ВДНХ","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"izmailovo","name":"Измайловский парк","city":"Москва","stage":"pool","next":"В парке уже работает другой прокат. Размещение возможно через аукцион."},{"id":"kolomenskoye","name":"Коломенское","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"kuskovo","name":"Кусково","city":"Москва","stage":"pool","next":"Провести осмотр и уточнить разрешённый участок в лесопарке."},{"id":"lianozovo","name":"Лианозовский ПКиО","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"luzhniki","name":"Лужники","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"ostankino","name":"Останкино","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"kuzminki","name":"парк «Кузьминки»","city":"Москва","stage":"check","next":"Осмотр намечен на 16 декабря. Зафиксировать точку выдачи, маршрут и условия зарядки."},{"id":"luzhkov","name":"парк имени Юрия Лужкова","city":"Москва","stage":"pool","next":"Нужен осмотр территории для решения о запуске."},{"id":"river_station","name":"Северный речной вокзал","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"tagansky","name":"Таганский ПКиО","city":"Москва","stage":"pool","next":"Нужен осмотр территории для решения о запуске."},{"id":"samara_krasnoarm","name":"Красноармейский спуск","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"samara_polevaya","name":"спуск по ул. Полевой","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"samara_embankment_4","name":"IV очередь набережной","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"krestovsky","name":"Крестовский остров","city":"Санкт-Петербург","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"kronstadt","name":"Кронштадт","city":"Санкт-Петербург","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"yauza","name":"Яуза","city":"Москва","stage":"pool","next":"Идут переговоры. Конкретное место и дата открытия пока не подтверждены."},{"id":"akveduk","name":"Акведук","city":"Москва","stage":"ended","next":"Краткий пилот завершён. Для регулярной работы требуется отдельное решение по месту."}];
-const plan=places.filter(x=>x.rank),by=id=>places.find(x=>x.id===id);
+const places=[{"id":"sokolniki","name":"Сокольники","city":"Москва","stage":"start","base":"Поток парка","next":"Открытие проката в Сокольниках подтверждено на субботу, 19 декабря. На площадке будет пять электросаней."},{"id":"tsaritsyno","name":"Царицыно","city":"Москва","stage":"start","base":"Поток парка","next":"Открытие проката в Царицыне подтверждено на субботу, 19 декабря. На площадке будет пять электросаней."},{"id":"october50","name":"50-летия Октября","city":"Москва","stage":"start","base":"Поток парка","next":"Открытие проката в парке 50-летия Октября подтверждено на субботу, 19 декабря. На площадке будет пять электросаней."},{"id":"vorontsovo","name":"Воронцово","city":"Москва","stage":"live","base":"Свои продажи","next":"Площадка работает. В часы пик следим за наличием свободных саней и завершением аренд у парковки."},{"id":"muzeon","name":"Музеон","city":"Москва","stage":"start","base":"Поток парка","next":"В «Музеоне» (Парк Горького) прокат откроется в субботу, 19 декабря. Дата подтверждена. На площадке будет пять электросаней."},{"id":"polyana","name":"Газпром Поляна","city":"Эстосадок","stage":"check","base":"По аналогам","next":"У станции «Псехако 1440» нужно подтвердить участок, хранение и зарядку. Открытие курорта само по себе не означает старт проката."},{"id":"ryazan","name":"Лесопарк","city":"Рязань","stage":"live","base":"Свои продажи","next":"Площадка работает. В дни мероприятий важно отслеживать очереди и доступность проката."},{"id":"samara_cs","name":"Набережная","city":"Самара","stage":"check","base":"По аналогам","next":"Договор подписан. Для открытия нужны снег, тёплое помещение и возможность зарядки."},{"id":"dom_vzlet","name":"Взлёт","city":"Домодедово","stage":"live","base":"Свои продажи","next":"Прокат работает. С 19 декабря в Домодедове на «Взлёте» останутся пять электросаней, ещё пять будут на Центральной площади."},{"id":"dom_center","name":"Центральная площадь","city":"Домодедово","stage":"start","base":"По аналогам","next":"Открытие проката на Центральной площади подтверждено на субботу, 19 декабря. С этого дня здесь и на «Взлёте» будет по пять электросаней."},{"id":"fili","name":"парк «Фили»","city":"Москва","stage":"parked","next":"Обе предложенные точки сочли слабыми. Вернуться к обсуждению при смене места."},{"id":"terletsky","name":"Терлецкий парк","city":"Москва","stage":"check","next":"Предлагалась выдача у тюбинга. Проверить участок катания и возможность подключения. Новый срок не установлен."},{"id":"samara_ne","name":"Некрасовский спуск","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"shartash","name":"Шарташ","city":"Екатеринбург","stage":"parked","next":"От запуска на предложенном участке пока отказались. Вернуться к обсуждению при появлении другого места."},{"id":"kazan_gorkinsko","name":"Горкинско-Ометьевский лес","city":"Казань","stage":"pool","next":"Есть пространство для маршрута, но нет явной точки притяжения. До торгов проверить поток у выдачи отдельно от соседней дороги."},{"id":"kazan_uritsky","name":"парк им. Урицкого","city":"Казань","stage":"pool","next":"Нужно заключение после осмотра и решение об участии в торгах. Дата запуска условна."},{"id":"kazan_gorky","name":"ЦПКиО им. Горького","city":"Казань","stage":"check","next":"Приоритет среди трёх парков Казани. Есть горки и кафе. Нужны решение по торгам и согласование места старта."},{"id":"zavidovo","name":"Завидово","city":"Тверская область","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"bitsevsky","name":"Битцевский лес","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"vdnh","name":"ВДНХ","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"izmailovo","name":"Измайловский парк","city":"Москва","stage":"pool","next":"В парке уже работает другой прокат. Размещение возможно через аукцион."},{"id":"kolomenskoye","name":"Коломенское","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"kuskovo","name":"Кусково","city":"Москва","stage":"pool","next":"Провести осмотр и уточнить разрешённый участок в лесопарке."},{"id":"lianozovo","name":"Лианозовский ПКиО","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"luzhniki","name":"Лужники","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"ostankino","name":"Останкино","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"kuzminki","name":"парк «Кузьминки»","city":"Москва","stage":"check","next":"Осмотр намечен на 16 декабря. Зафиксировать точку выдачи, маршрут и условия зарядки."},{"id":"luzhkov","name":"парк имени Юрия Лужкова","city":"Москва","stage":"pool","next":"Нужен осмотр территории для решения о запуске."},{"id":"river_station","name":"Северный речной вокзал","city":"Москва","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"tagansky","name":"Таганский ПКиО","city":"Москва","stage":"pool","next":"Нужен осмотр территории для решения о запуске."},{"id":"samara_krasnoarm","name":"Красноармейский спуск","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"samara_polevaya","name":"спуск по ул. Полевой","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"samara_embankment_4","name":"IV очередь набережной","city":"Самара","stage":"pool","next":"Другой вариант по схеме размещения. Сейчас в работе ЦСКА и Засекина. Отдельная техника здесь не планируется."},{"id":"krestovsky","name":"Крестовский остров","city":"Санкт-Петербург","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"kronstadt","name":"Кронштадт","city":"Санкт-Петербург","stage":"pool","next":"Конкретное место зимнего проката пока не предложено. Запросить участок и условия доступа."},{"id":"yauza","name":"Яуза","city":"Москва","stage":"pool","next":"Идут переговоры. Конкретное место и дата открытия пока не подтверждены."},{"id":"akveduk","name":"Акведук","city":"Москва","stage":"ended","next":"Краткий пилот завершён. Для регулярной работы требуется отдельное решение по месту."}];
+const inputs={"vorontsovo":{"base":[0.150273224,0.6598360656],"adjust":1,"ticket":[1.1191280256,0.9567159944],"geo":{"winter":"2025/26","people":[0.3676832049,0.1511518586],"visits":[1.0,1.0],"season":[1.1112287515,1.0459824786,0.9915031333,1.0233062992]}},"ryazan":{"base":[0.2131147541,0.4426229508],"adjust":1,"ticket":[0.7764160969,0.9411965325]},"dom_vzlet":{"base":[0.0983606557,0.3073770492],"adjust":1,"ticket":[0.7604012053,0.8271316919]},"tsaritsyno":{"base":[0.150273224,0.6598360656],"adjust":1,"ticket":[1.1191280256,0.9567159944],"geo":{"winter":"2024/25","people":[0.2588212655,0.1294950279],"visits":[4.4576986185,4.6470042211],"season":[0.9924899107,0.9662868007,0.845661095,0.8780306653]}},"october50":{"base":[0.150273224,0.6598360656],"adjust":1,"ticket":[1.1191280256,0.9567159944],"geo":{"winter":"2025/26","people":[0.1474868288,0.1513337899],"visits":[5.1171908052,4.1187023599],"season":[0.9174882734,0.9103785364,0.9757391775,0.9734597128]}},"sokolniki":{"base":[0.150273224,0.6598360656],"adjust":1,"ticket":[1.1191280256,0.9567159944],"geo":{"winter":"2024/25","people":[0.3321174682,0.1282471046],"visits":[4.5093922045,4.5550528149],"season":[1.1006245889,1.0629923509,0.8889403663,0.9647473809]}},"dom_center":{"base":[0.0983606557,0.3073770492],"adjust":0.5,"ticket":[0.7604012053,0.8271316919]},"muzeon":{"base":[0.150273224,0.6598360656],"adjust":1,"ticket":[1.1191280256,0.9567159944],"geo":{"winter":"2024/25","people":[0.3227589979,0.1143569944],"visits":[1.1291673274,1.3352792514],"season":[0.9101108442,0.9551034326,0.7932136435,0.8759092976]}},"samara_cs":{"base":[0.0983606557,0.4426229508],"adjust":1,"ticket":[0.7764160969,0.9411965325],"workAdj":0.5},"polyana":{"base":[0.150273224,0.4426229508],"adjust":0.7,"ticket":[1.6894720219,1.5674348752]}};
+const periods=[
+ ['Декабрь',3,0],['Декабрь',2,1],['Каникулы',11,1],['Январь',15,0],['Январь',6,1],['Февраль',19,0],['Февраль',9,1]
+];
+const sumOf=(rows,get)=>rows.reduce((n,r)=>n+get(r),0);
+const by=id=>places.find(x=>x.id===id);
+const fmt=(n,d=2)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=(n,d=2)=>fmt(n*100,d)+'%';
+const noun=n=>n%100>=11&&n%100<=14?'баллов':n%10===1?'балл':[2,3,4].includes(n%10)?'балла':'баллов';
+const origin=inputs.vorontsovo.geo;
+function forecast(p){
+ const aud=p.geo?(.5*p.geo.people[0]/origin.people[0]+.5*p.geo.people[1]/origin.people[1]):1;
+ const rates=[0,1].map(k=>{
+  const correction=(!k&&p.workAdj)||p.adjust;
+  const flow=p.geo?Math.sqrt(p.geo.visits[k]):1;
+  return {correction,flow,rate:p.base[k]*flow*aud*correction};
+ });
+ const segments=periods.map(([title,n,k],i)=>{
+  const raw=rates[k].rate*(p.geo&&i>=3?p.geo.season[i-3]:1);
+  const daily=Math.min(1,raw);
+  return {title,n,k,daily,raw,volume:daily*n,value:daily*n*p.ticket[k]};
+ });
+ const volume=sumOf(segments,s=>s.volume),value=sumOf(segments,s=>s.value);
+ return {aud,rates,segments,volume,ticket:value/volume,value};
+}
+const plan=places.filter(x=>inputs[x.id]);
+plan.forEach(x=>x.m=forecast(inputs[x.id]));
+plan.sort((a,b)=>b.m.value-a.m.value);
+const best=plan[0];
+plan.forEach((x,i)=>{
+ x.rank=i+1;x.rel=x.m.volume/best.m.volume;x.check=x.m.ticket/best.m.ticket;
+ x.raw=x.m.value/best.m.value*100;
+ x.score=Math.round(x.raw);
+});
+const notes={
+ sokolniki:['Высокий поток и долгие прогулки дают больше всего поездок за 65 дней. Царицыно близко в выходные, но уступает в будни.','На выходных спрос достигает дневного лимита. Преимущество перед Царицыном дают прежде всего будни. За весь период здесь ожидаем на '+pct(best.m.volume/by('tsaritsyno').m.volume-1,1)+' больше платных поездок, чем в Царицыне.'],
+ tsaritsyno:['В выходные поток даже выше, чем в Сокольниках. Однако меньше посетителей гуляют от часа, а в будни ожидается меньше поездок.','Высокая посещаемость почти выводит парк в лидеры. Ограничение на число поездок в день сдерживает рост в выходные. В будни важна доля долгих прогулок.'],
+ october50:['Много посетителей, но только '+pct(inputs.october50.geo.people[0],1)+' визитов длятся от часа. У Сокольников таких визитов '+pct(inputs.sokolniki.geo.people[0],1)+'.','В будни посещаемость выше, чем в Сокольниках. Из-за коротких визитов ожидаем меньше поездок при сопоставимом потоке.'],
+ vorontsovo:['Здесь уже есть свои продажи. По ним оцениваем спрос в Москве. Из-за меньшего потока ожидаем меньше поездок, чем в Сокольниках.','Используем собственные платные поездки за шесть будней и четыре выходных дня. Для остальных московских парков Воронцово служит точкой отсчёта по спросу.'],
+ muzeon:['Берём только поток Музеона. Посещения соседнего Парка Горького не прибавляем. Разницу с лидером почти целиком объясняет число поездок.','Учитываем собственную аудиторию Музеона. Видимость выдачи перед Новой Третьяковкой влияет на рабочий план, но балл за неё не снижаем.'],
+ polyana:['Поездок примерно втрое меньше, чем в Сокольниках. Более высокий чек курорта добавляет около 20 баллов.','Будни оцениваем по Воронцову, выходные по Лесопарку Рязани. Из-за повышенной цены предполагаем, что спрос составит 70% от этих ориентиров. Фактических продаж на курорте пока нет.'],
+ ryazan:['Используем продажи Лесопарка. Поездок чуть больше половины от уровня лидера, а средний чек ниже примерно на 12%.','Основа — собственные оплаченные поездки Рязани. Будни и выходные считаем отдельно. Сопоставимой геостатистики по парку нет, поэтому сохраняем декабрьский темп на январь и февраль.'],
+ samara_cs:['Для выходных взяли спрос Рязани. В будни ориентируемся на «Взлёт» с поправкой на число саней. Это прогноз по аналогам.','Для будней берём половину спроса «Взлёта» — там наблюдались десять саней, а здесь сравниваем пять. Для выходных используем Лесопарк Рязани без поправки. Собственных замеров Самары пока нет.'],
+ dom_vzlet:['Сохраняем наблюдавшийся спрос после перехода с десяти саней на пять. Снижение числа саней само по себе балл не уменьшает.','Основа — собственные платные поездки до разделения флота. Полагаем, что пять саней обслужат прежний спрос, поскольку максимум одновременно использовались четыре. Это допущение предстоит проверить.'],
+ dom_center:['Ожидаем половину числа поездок «Взлёта» при том же чеке. Поэтому у площади 13 баллов, а у «Взлёта» — 26.','Берём 50% от наблюдаемого спроса «Взлёта» и в будни, и в выходные. Это предположение о дополнительном спросе второй точки. У самой площади продаж пока нет.']
+};
+const basisNote=x=>x.base==='Свои продажи'?'Собственные продажи':x.base==='По аналогам'?'Оценка по аналогам':'Посещаемость и продажи Воронцова';
+const tr=(a,b)=>'<div class="trace-row"><span>'+a+'</span><b>'+b+'</b></div>';
+function eq(x){
+ return '<div class="math" aria-label="Доля поездок в процентах умножить на относительный чек в процентах и разделить на сто">'+fmt(x.rel*100)+' × '+fmt(x.check*100)+' ÷ 100 <span>→</span> <b>'+x.score+'</b></div>';
+}
+function breakdown(x){
+ const bar=(s,v)=>'<div class="factor"><span>'+s+'</span><i><em style="width:'+Math.min(100,v/1.7*100)+'%"></em></i><b>'+pct(v)+'</b></div>';
+ return '<div class="factors"><div class="legend"><span>К уровню Сокольников</span><small>100% у лидера</small></div>'+bar('Поездки',x.rel)+bar('Средний чек',x.check)+eq(x)+'</div>';
+}
+function calcButton(x,label='Откуда взялись цифры'){
+ return '<a class="open-calc" data-calc="'+x.id+'" aria-haspopup="dialog" href="#calc/'+x.id+'">'+label+chevron+'</a>';
+}
+function summaryBox(x){
+ return '<section class="summary"><h3>Почему '+x.score+' '+noun(x.score)+'?</h3>'+breakdown(x)+'<p>'+notes[x.id][0]+'</p>'+calcButton(x)+'</section>';
+}
+const ticketSource=x=>inputs[x.id].geo?
+ 'Для пяти московских парков применяем одинаковые тарифы на 5, 10 и 15 минут. Доли пакетов и доплаты берём из продаж Воронцова. Чек за весь период немного различается из-за разного соотношения будничных и выходных поездок.':
+ x.id==='polyana'?'Взяли повышенные тарифы курорта на 5, 10 и 15 минут. Структура поездок в будни соответствует Воронцову, в выходные — Рязани. Учитываем половину средних доплат этих площадок. Это предположение до первых продаж.':
+ ['dom_vzlet','dom_center'].includes(x.id)?'Для обеих площадок Домодедова используем одни и те же короткие пакеты и доплаты по продажам «Взлёта».': 'Доли коротких пакетов и доплаты берём из продаж Рязани. У Самары и Рязани одинаковый чек для каждого типа дня. Итоговый чек зависит от того, какая часть поездок приходится на выходные.';
+function sourceBox(x){
+ const f=inputs[x.id],m=x.m,g=f.geo,isBase=x.id==='vorontsovo';
+ let out='<p>'+notes[x.id][1]+'</p>';
+ if(g&&!isBase){
+  const u=g.people[0]/origin.people[0],v=g.people[1]/origin.people[1];
+  out+='<div class="calc-facts"><h4>Посещаемость в декабре</h4><p>Сравниваем среднее число визитов за день с Воронцовом. В модели четырёхкратный поток даёт вдвое больше поездок. Для этого берём квадратный корень из отношения потоков.</p>'+
+   tr('Будни','√'+fmt(g.visits[0],3)+' ≈ '+fmt(m.rates[0].flow,3))+
+   tr('Выходные','√'+fmt(g.visits[1],3)+' ≈ '+fmt(m.rates[1].flow,3))+
+   '<h4>Состав аудитории</h4><p>Сравниваем две доли с Воронцовом. В модели у них одинаковый вес.</p>'+
+   tr('Визиты от часа',pct(g.people[0])+' / '+pct(origin.people[0]))+
+   tr('Гости до 18 лет',pct(g.people[1])+' / '+pct(origin.people[1]))+
+   tr('Среднее двух отношений','('+fmt(u,3)+' + '+fmt(v,3)+') / 2 ≈ '+fmt(m.aud,3))+'</div>';
+ }
+ const explain= k=>{
+  let row=pct(f.base[k],1);
+  if(g&&!isBase)row+=' × '+fmt(m.rates[k].flow,3)+' × '+fmt(m.aud,3);
+  if(m.rates[k].correction!==1)row+=' × '+fmt(m.rates[k].correction,1);
+  return row+(row!==pct(m.rates[k].rate,1)?' ≈ '+pct(m.rates[k].rate,1):'');
+ };
+ out+='<div class="calc-facts"><h4>Спрос за обычный день декабря</h4><p>За 100% дневного лимита приняли лучший день пяти саней в Воронцове. Так сравниваем спрос на разных площадках. Всё, что выше лимита, в поездки не засчитываем.</p>'+
+ tr('Будни',explain(0))+tr('Выходной',explain(1));
+ if(g&&!isBase)out+='<p class="muted">Спрос Воронцова × поправка на поток × поправка на аудиторию.</p>';
+ if(m.rates[1].rate>1)out+='<p>В выходной ожидаемый спрос выше лимита. В расчёт берём 100%.</p>';
+ return out+'</div>';
+}
+function dayTable(x){
+ const rows=x.m.segments.map((r,j)=>{
+  const title=j===2?'Каникулы':r.title+' · '+(r.k?'вых.':'будни');
+  return '<tr><th scope="row">'+title+'</th><td>'+r.n+'</td><td>'+pct(r.daily,1)+'</td><td>'+fmt(100*r.value/best.m.value)+'</td></tr>';
+ }).join('');
+ const g=inputs[x.id].geo;
+ return '<p>'+(g?'Январь и февраль учитывают сезонность по архиву посещений этого парка. Для каждого месяца сравниваем поток будней и выходных с декабрём отдельно.':'За пределами Москвы сопоставимого ряда посещаемости нет. Поэтому в январе и феврале сохраняем декабрьский спрос по типам дней.')+' Каникулы с 31 декабря по 10 января считаем как 11 обычных выходных, без двойного учёта.</p>'+
+ '<details class="days"><summary>Посмотреть все 65 дней по периодам</summary>'+
+ (g?'<div class="season">'+tr('Январь к декабрю · будни / вых.',fmt(g.season[0],3)+' / '+fmt(g.season[1],3))+tr('Февраль к декабрю · будни / вых.',fmt(g.season[2],3)+' / '+fmt(g.season[3],3))+'</div>':'')+
+ '<table><thead><tr><th>Период</th><th>Дни</th><th>От лимита<br>в день</th><th>Баллы</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><th>Итого</th><td>65</td><td></td><td>'+fmt(x.raw)+'</td></tr></tfoot></table>'+
+ '<p class="muted">Для каждого периода умножаем число дней на поездки за день и на чек. Делим на выручку Сокольников за все 65 дней и умножаем на 100. Значения для показа округлены.</p></details>';
+}
+function detailsContent(x){
+ const m=x.m,p=inputs[x.id],g=p.geo;
+ const total=set=>sumOf(m.segments.filter((r,i)=>set.includes(i)),r=>r.value)*100/best.m.value;
+ const relative= x.rank===1?'У этой площадки самая высокая расчётная выручка после возвратов. Поэтому её результат принят за 100%.':'За 65 дней ожидаем '+fmt(x.raw)+'% от выручки Сокольников после возвратов. Округляем итог до '+x.score+'.';
+ const work=sumOf(m.segments.filter(s=>!s.k),s=>s.volume)/m.volume;
+ const volumeProof='<div class="calc-facts"><h4>Как получили '+pct(x.rel)+' поездок от уровня лидера</h4><p>Складываем доли дневного лимита за все 65 дней. Например, два дня по 50% дают один полный день. Это способ сравнить число поездок при одном и том же лимите.</p>'+tr('В пересчёте на полные дни',fmt(m.volume,3)+' из '+fmt(best.m.volume,3)+' у лидера')+tr('Поездки к уровню лидера',fmt(m.volume,3)+' / '+fmt(best.m.volume,3)+' ≈ '+pct(x.rel))+'</div>';
+ const effect=x.raw-x.rel*100;
+ const source=g?' Геоотчёт по парку за зиму '+g.winter+' и по Воронцову за 2025/26. Данные относятся ко всему парку. Поток у проката пока не измерен.':'';
+ return '<div class="calc-content"><div class="calc-heading"><div><div class="smallcap">'+x.city+' · '+basisNote(x)+'</div><h2 id="calc-name">'+x.name+'</h2></div><b>'+x.score+'<small> из 100</small></b></div>'+
+ '<div class="calc-hero">'+breakdown(x)+'<p>'+relative+'</p></div>'+
+ '<p class="cause">'+notes[x.id][0]+'</p>'+
+ '<section><h3>1. Сколько поездок ожидаем</h3>'+sourceBox(x)+dayTable(x)+volumeProof+
+ '<p class="source"><b>Источники.</b> Платные поездки с 5 по 14 декабря 2026 года, шесть будней и четыре выходных дня.'+source+'</p></section>'+
+ '<section><h3>2. Какой чек берём</h3><p>'+ticketSource(x)+'</p>'+
+ '<div class="calc-facts"><h4>Относительно среднего чека Сокольников за 65 дней</h4>'+tr('Будний день',pct(p.ticket[0]))+tr('Выходной или каникулы',pct(p.ticket[1]))+tr('Средний с учётом числа поездок',pct(x.check))+'</div>'+
+ '<p>На будни приходится '+pct(work)+' всех поездок этой точки, на выходные и каникулы — '+pct(1-work)+'. При расчёте среднего чека даём каждому типу дня вес по его доле поездок.</p><p>После полного возврата поездку исключаем из платных. Частичный возврат уменьшает чек.</p></section>'+
+ '<section><h3>3. Как получается итог</h3>'+
+ '<div class="calc-facts points">'+tr('Будни · 37 дней',fmt(total([0,3,5])))+tr('Выходные · 17 дней',fmt(total([1,4,6])))+tr('Каникулы · 11 дней',fmt(total([2])))+tr('До округления',fmt(x.raw))+'</div>'+
+ '<p>За 65 дней ожидаем <b>'+pct(x.rel)+'</b> платных поездок от уровня Сокольников. Средний чек составит <b>'+pct(x.check)+'</b> от чека лидера. Перемножаем эти два процента и делим на 100.</p>'+eq(x)+
+ (x.rank===1?'':'<p>При одинаковом с лидером чеке получилось бы '+fmt(x.rel*100)+' балла. Разница в чеке '+(effect>0?'повышает результат на ':'снижает результат на ')+fmt(Math.abs(effect))+' балла.</p>')+
+ '<p class="source">С 26 декабря по 28 февраля сравниваем пять исправных саней на точку при одинаковой видимости. Расходы, зарядка и готовность трассы балл не меняют. План выручки учитывает фактическое размещение и даты запуска отдельно.</p></section>'+
+ '<button class="calc-back outline">Вернуться</button></div>';
+}
+const explanation=document.getElementById('explain');
+let returnHash='',returnButton=null;
+function showCalculation(x){
+ document.getElementById('calc-body').innerHTML=detailsContent(x);
+ if(!explanation.open)explanation.showModal();
+ explanation.scrollTop=0;explanation.querySelector('.calc-x').focus({preventScroll:true});
+}
+function finishCalc(){
+ const target=returnHash,button=returnButton;
+ const id=location.hash.slice(6);
+ explanation.close();returnHash='';returnButton=null;
+ if(target&&button?.isConnected){
+  history.replaceState(null,'',target);button.focus({preventScroll:true});
+ }else{history.replaceState(null,'','#facts/'+id);route()}
+}
+function installCalc(){
+ document.addEventListener('click',e=>{
+  const trigger=e.target.closest('[data-calc]');
+  if(!trigger||e.button!==0||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();returnHash=location.hash||'#rating';returnButton=trigger;
+  history.replaceState(null,'',trigger.hash);showCalculation(by(trigger.dataset.calc));
+ });
+ explanation.oncancel=e=>{e.preventDefault();finishCalc()};
+ explanation.onclick=e=>{
+  if(e.target.closest('.calc-x,.calc-back'))return finishCalc();
+  if(e.target===explanation){const r=explanation.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)finishCalc()}
+ };
+}
+
+
 const labels={live:'Работает',start:'Старт 19.12',prep:'Подготовка',check:'Уточняем условия',pool:'Резерв',parked:'Отложено',ended:'Пилот завершён'};
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const root=$('main'),popup=$('#popup'),mobile=matchMedia('(max-width:970px)');
@@ -159,8 +389,8 @@ function intro(t,desc){return '<div class="intro"><div class="kicker">Элект
 function spot(x,id=''){
  const a=x.rank?'<span class="place">'+x.rank+' место из 10</span>':'<span class="place">Вне плана</span>';
  return '<div class="spot"><div class="between"><span class="city">'+x.city+'</span>'+a+'</div><h2'+(id?' id="'+id+'"':'')+'>'+x.name+'</h2>'+curve+'<div class="big">'+(x.rank?x.score+' <small>из 100</small>':'— <small>без оценки</small>')+'</div></div>'+
- '<div class="info"><h3>'+(x.rank?'Что влияет на балл':'Почему нет балла')+'</h3><p>'+(x.reason||'Площадка пока вне сезонного плана. Оценить её по тем же условиям, что и десять основных точек, предстоит отдельно.')+'</p>'+(x.base?'<span class="sub">Основа оценки — '+x.base.toLowerCase()+'</span>':'')+'</div>'+
- '<div class="info"><h3>Статус запуска</h3>'+tag(x)+'<p>'+x.next+'</p></div>'
+ (x.rank?summaryBox(x):'<div class="info"><h3>Почему нет балла</h3><p>Площадка пока вне плана. Данных для сравнения с десятью основными точками недостаточно.</p></div>')+
+ '<div class="info launch"><h3>Статус запуска</h3>'+tag(x)+'<p>'+x.next+'</p></div>'
 }
 const compareLink=ids=>'#compare/'+ids.filter(Boolean).join(',');
 function card(x){
@@ -168,7 +398,7 @@ function card(x){
  return spot(x,'spot-title')+'<div class="cardactions"><a class="action full" href="'+compareLink(ids.slice(0,3))+'">Сравнить с другой точкой '+chevron+'</a></div>'
 }
 function showDetails(x,open=false){
- $('aside').innerHTML=mobile.matches?'':card(x);
+ $('aside').innerHTML=mobile.matches?'':card(x);$('aside').scrollTop=0;
  if(mobile.matches&&open){
   mobileId=x.id;$('#detail').innerHTML=card(x);
   if(!popup.open)popup.showModal();popup.scrollTop=0;
@@ -188,12 +418,12 @@ function changeScope(wide){
  const hash=wide?'#registry':'#rating';
  if(location.hash===hash){resetFilters();board()}else location.hash=hash;
 }
-function row(x){return '<div class="line record '+(x.rank<=3?'top ':'')+(x.id===state.active?'active':'')+'" data-id="'+x.id+'"><label class="select"><input type="checkbox" value="'+x.id+'" aria-label="Сравнить — '+name(x)+'" '+(chosen.includes(x.id)?'checked':'')+'></label><button class="rowmain" aria-label="'+name(x)+', '+(x.rank?x.score+' из 100':'без оценки')+', '+labels[x.stage]+'" aria-pressed="'+(x.id===state.active)+'">'+
+function row(x){return '<div class="line record '+(x.rank<=3?'top ':'')+(x.id===state.active?'active':'')+'" data-id="'+x.id+'"><label class="select"><input type="checkbox" value="'+x.id+'" aria-label="Сравнить — '+name(x)+'" '+(chosen.includes(x.id)?'checked':'')+'></label><button class="rowmain" aria-label="'+name(x)+', '+(x.rank?x.score+' из 100, показать расчёт':'без оценки')+', '+labels[x.stage]+'" aria-pressed="'+(x.id===state.active)+'">'+
  '<span class="rank">'+(x.rank?pad(x.rank):'—')+'</span><span><span class="title">'+x.name+'</span><span class="city">'+x.city+'</span></span><span class="meter">'+(x.rank?'<span class="track"><span class="bar" style="width:'+x.score+'%"></span></span><b>'+x.score+'</b>':'<span class="city">Без оценки</span>')+'</span>'+tag(x)+'</button><button class="chev" aria-label="Открыть — '+name(x)+'" tabindex="-1">'+chevron+'</button></div>'}
 function board(detail){
  const wide=state.wide,pool=wide?places:plan;
  const avail=Object.entries(labels).filter(([k])=>pool.some(x=>x.stage===k));
- root.innerHTML=intro(wide?'Реестр зимних площадок':'Потенциал зимних площадок',wide?'В плане 10 точек. Ещё 27 площадок показаны со статусом, без оценки коммерческого потенциала.':'Оцениваем выручку после возвратов за 65 дней. На каждой точке по пять саней. Готовность к запуску на балл не влияет.')+
+ root.innerHTML=intro(wide?'Реестр зимних площадок':'Потенциал зимних площадок',wide?'В плане 10 точек. Ещё 27 площадок показаны со статусом, без оценки коммерческого потенциала.':'Сравниваем выручку после возвратов за 65 дней при пяти санях на точку. Выберите площадку для разбора балла.')+
  '<div class="layout"><section aria-label="Список площадок"><div class="toolbar"><div class="switch"><button data-view="rating" aria-pressed="'+!wide+'">В плане <span>10</span></button><button data-view="registry" aria-pressed="'+wide+'">Весь реестр <span>37</span></button></div><label class="search">'+glass+'<input id="query" type="search" aria-label="Поиск по площадке или городу" placeholder="Парк или город" value="'+esc(state.search)+'"></label><select id="status" aria-label="Статус запуска"><option value="">Все статусы</option>'+avail.map(([k,label])=>'<option value="'+k+'" '+(k===state.stage?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'+
  '<div class="list"><div class="line head"><span></span><div class="rowmain"><span class="rank">№</span><button class="sort" data-sort="name">Площадка<span class="arrow"></span></button><button class="sort" data-sort="score">Баллы<span class="arrow"></span></button><span class="statushead">Запуск</span></div></div><div id="rows"></div></div><p class="hint" id="count" aria-live="polite"></p><div id="tray" class="comparefoot" hidden></div></section><aside aria-label="Карточка площадки" aria-live="polite"></aside></div>';
  all('[data-view]').forEach(b=>b.onclick=()=>changeScope(b.dataset.view==='registry'));
@@ -212,6 +442,7 @@ function mark(x,button){
  all('.record').forEach(r=>{let on=r.dataset.id===x.id;r.classList.toggle('active',on);r.querySelector('.rowmain').setAttribute('aria-pressed',String(on))});
  history.replaceState(null,'','#facts/'+x.id);
  showDetails(x,true);
+ if(!mobile.matches){const a=$('aside');a.scrollTop=0;const top=a.getBoundingClientRect().top;if(top<0||top>innerHeight*.50)a.scrollIntoView({block:'start'});}
 }
 function fill(){
  const rows=filtered();if(!rows.some(x=>x.id===state.active)&&rows.length)state.active=rows[0].id;
@@ -221,7 +452,7 @@ function fill(){
  all('.sort').forEach(b=>{const active=state.sort.endsWith(b.dataset.sort);b.querySelector('.arrow').textContent=active?(state.sort.startsWith('-')===(b.dataset.sort==='score')?'↑':'↓'):''});
  all('.record').forEach(r=>{const x=by(r.dataset.id),button=r.querySelector('.rowmain');button.onclick=r.querySelector('.chev').onclick=()=>mark(x,button);
  r.querySelector('input').onchange=e=>{chosen=chosen.filter(k=>k!==x.id);if(e.target.checked)chosen.push(x.id);tray();if(rows.length)showDetails(by(state.active))}});
- $('#count').innerHTML='<b>Показано '+rows.length+' из '+(state.wide?37:10)+'</b> &nbsp;·&nbsp; Нажмите на площадку для подробностей или отметьте до трёх для сравнения.';
+ $('#count').innerHTML='<b>Показано '+rows.length+' из '+(state.wide?37:10)+'</b> &nbsp;·&nbsp; Выберите площадку для разбора балла или отметьте до трёх для сравнения.';
  if(rows.length)showDetails(by(state.active));else $('aside').innerHTML='';
  tray()
 }
@@ -241,19 +472,38 @@ function compare(ids){
  const diff=scores.length>1?scores[0].score-scores.at(-1).score:0;
  const unit=(diff%100>=11&&diff%100<=14)?'баллов':diff%10===1?'балл':[2,3,4].includes(diff%10)?'балла':'баллов';
  const msg=scores.length>1?'Самая высокая оценка в этой группе у площадки «<b>'+scores[0].name+'</b>». Разница с площадкой «'+scores.at(-1).name+'» — <b>'+diff+' '+unit+'</b>.':'Сравнить по баллам можно только площадки, для которых рассчитан потенциал.';
- root.innerHTML=intro('Сравнение площадок','Выберите две или три точки. Баллы рассчитаны относительно лидера всего рейтинга. Статус запуска показан отдельно.')+
- '<div class="compareSummary">'+msg+'</div><div class="cols">'+take.map((id,j)=>'<section class="column"><select aria-label="Площадка '+(j+1)+'"><option value="" '+(id&&selected.length<=2?'disabled':'')+'>'+(id?'Убрать из сравнения':'Добавить площадку')+'</option>'+places.map(x=>'<option value="'+x.id+'" '+(x.id===id?'selected':take.includes(x.id)?'disabled':'')+'>'+name(x)+'</option>').join('')+'</select>'+(id?spot(by(id))+'<a class="link" href="#facts/'+id+'">Открыть в списке</a>':'<div class="empty">Можно добавить третью точку</div>')+'</section>').join('')+'</div><p class="info"><a class="link" href="'+(state.wide?'#registry':'#rating')+'">← Вернуться к списку</a></p>';
+ root.innerHTML=intro('Сравнение площадок','Выберите две или три точки. Баллы рассчитаны относительно лидера всего рейтинга. Сравните число поездок и средний чек с Сокольниками за те же 65 дней.')+
+ '<div class="compareSummary">'+msg+'</div><div class="cols">'+take.map((id,j)=>'<section class="column"><select aria-label="Площадка '+(j+1)+'"><option value="" '+(id&&selected.length<=2?'disabled':'')+'>'+(id?'Убрать из сравнения':'Добавить площадку')+'</option>'+places.map(x=>'<option value="'+x.id+'" '+(x.id===id?'selected':take.includes(x.id)?'disabled':'')+'>'+name(x)+'</option>').join('')+'</select>'+(id?spot(by(id))+'<a class="link" href="#facts/'+id+'">Открыть в рейтинге</a>':'<div class="empty">Можно добавить третью точку</div>')+'</section>').join('')+'</div><p class="info"><a class="link" href="'+(state.wide?'#registry':'#rating')+'">← Вернуться к списку</a></p>';
  all('.column select').forEach((el,i)=>el.onchange=()=>{take[i]=el.value;location.hash=compareLink(take)})
 }
 function method(){
- root.innerHTML=intro('Как рассчитаны баллы','Сравниваем возможную выручку проката после возвратов, до комиссий и расходов. Рейтинг показывает относительный потенциал каждой точки.')+
- '<div class="method"><section class="formula"><h2>100 баллов у лидера</h2><p>Делим расчётную выручку площадки на выручку лидера и умножаем на 100. Округляем только итоговый балл. Например, 94 балла означают около 94% потенциала лидера.</p><div class="rule"><b>65 дней</b><p>С 26 декабря 2026 по 28 февраля 2027 включительно.</p></div><div class="rule"><b>5 исправных саней</b><p>Одинаковая видимость проката и единый предел числа поездок в день для всех точек.</p></div><div class="rule"><b>11 дней каникул</b><p>С 31 декабря по 10 января принимаем спрос обычного выходного дня.</p></div></section><section>'+
- '<article><h2>Откуда берётся потенциал</h2><p>Для каждого типа дня умножаем ожидаемое число оплаченных аренд на средний чек после возвратов. Складываем результаты за весь период. Данные по будням и выходным берём отдельно. Основа оценки — продажи с 5 по 14 декабря. За это время прошли только два уикенда.</p></article>'+
- '<article><h2>Пять московских парков</h2><p>За основу взяли Воронцово. Спрос меняем пропорционально квадратному корню из отношения зимней посещаемости парка к посещаемости Воронцова. Затем учитываем долю длительных визитов, долю детей и сезонность. Для Москвы используем единый набор тарифов. Это модельная оценка конверсии.</p></article>'+
- '<article><h2>Остальные локации</h2><p>Для Рязани и «Взлёта» используем собственный спрос. Для Центральной площади, Самары и «Газпром Поляны» берём сопоставимые точки с поправками на местные условия спроса и цены. Основание каждого прогноза указано в карточке.</p></article>'+
- '<article><h2>Почему балл и план могут отличаться</h2><p>На план влияют дата старта, видимость фактической зоны выдачи и местный тариф. Подготовка трассы, зарядка, персонал, договор и затраты вынесены за пределы рейтинга. Площадки вне плана остаются без баллов. Их нельзя считать точками с нулевым спросом.</p><a class="link" href="#facts/sokolniki">Разобрать пример Сокольников →</a></article></section></div>';
+ root.innerHTML=intro('Как рассчитаны баллы','Сравниваем потенциальную выручку после возвратов. Расходы и готовность к запуску на балл не влияют.')+
+ '<div class="method"><section class="formula"><h2>100 баллов у лидера</h2><p>Делим выручку каждой площадки на результат Сокольников за те же 65 дней и умножаем на 100. Балл показывает долю от лидера. Он не означает вероятность успеха.</p>'+
+ '<div class="rule"><b>5 саней на каждой точке</b><p>Видимость проката одинакова. Дневной лимит поездок для всех равен лучшему дню пяти саней в Воронцове.</p></div>'+
+ '<div class="rule"><b>26 декабря 2026 — 28 февраля 2027</b><p>37 будней, 17 выходных и 11 дней каникул. С 31 декабря по 10 января принимаем темп обычного выходного.</p></div>'+
+ '<div class="rule"><b>Два разных ориентира</b><p>По Воронцову оцениваем спрос московских парков. С Сокольниками сравниваем результат всех десяти точек, потому что у них самый высокий потенциал.</p></div></section><section>'+
+ '<article class="worked"><h2>Проверить балл площадки</h2><select aria-label="Пример расчёта" id="sample">'+plan.map(x=>'<option value="'+x.id+'" '+(x.id==='polyana'?'selected':'')+'>'+name(x)+'</option>').join('')+'</select><div id="worked-example"></div></article>'+
+ '<article><h2>Поездки и чек</h2><p>Для каждого дня умножаем число платных поездок на средний чек после возвратов. Складываем выручку за весь период. Тот же результат можно получить из двух процентов — числа поездок и среднего чека к уровню лидера. Перемножаем их и делим на 100. Промежуточные значения на экране округлены, в расчёте сохраняем точность.</p></article>'+
+ '<article><h2>Данные и допущения</h2><p>Платные поездки за 5–14 декабря 2026 года известны по Воронцову, Рязани и «Взлёту». Для других точек используем аналоги. В Москве дополнительно учитываем архив посещаемости за зимы 2024/25 и 2025/26, долю гостей до 18 лет и визитов от часа. Связь между потоком и спросом ещё нужно проверить на местах.</p></article>'+
+ '<article><h2>Почему план может отличаться</h2><p>Для плана важны фактические даты старта, видимость места выдачи и тарифы. Для рейтинга сравниваем площадки в одинаковых условиях. Сложности с трассой, хранением или зарядкой балл не снижают. У точек вне плана оценка пока отсутствует.</p></article></section></div>';
+ const preview=()=>{const x=by($('#sample').value);$('#worked-example').innerHTML=breakdown(x)+'<p>'+notes[x.id][0]+'</p>'+calcButton(x,'Разобрать расчёт по шагам')};
+ $('#sample').onchange=preview;preview();
 }
+
+
 function route(){
+ if(explanation.open)explanation.close();
+ const target=location.hash.match(/^#calc\/([a-z0-9_]+)$/);
+ if(target && by(target[1])?.rank){
+   const item=by(target[1]);
+   if(!root.children.length || !returnHash){
+    state.active=item.id;view='rating';resetFilters();board();
+    document.querySelector('nav a[href="#rating"]').setAttribute('aria-current','page');
+   }
+   showCalculation(item);return;
+ }
+ returnHash='';
+
  if(popup.open)popup.close();$('#detail').innerHTML='';mobileId='';
  const [key,arg='']=location.hash.slice(1).split('/'),reg=new URLSearchParams(location.search).get('scale')==='30';
  const fact=key==='facts'?by(arg):null;
@@ -269,6 +519,6 @@ function route(){
  window.scrollTo(0,0)
 }
 mobile.addEventListener('change',()=>{if(view!=='rating')return;if(popup.open)hideDetail();if(filtered().length)showDetails(by(state.active))});
-window.addEventListener('hashchange',route);route();
+installCalc();window.addEventListener('hashchange',route);route();
 </script></body></html>
 
